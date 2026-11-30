@@ -16,7 +16,7 @@
      <link href="https://www.nlm.nih.gov/citingmedicine" rel="documentation"/>
      <link href="https://www.nlm.nih.gov/bsd/uniform_requirements.html" rel="documentation"/>
      <link href="https://www.icmje.org/recommendations/" rel="documentation"/>
-@@ -40,7 +41,7 @@
+@@ -43,7 +44,7 @@
      <category field="generic-base"/>
      <category field="medicine"/>
      <category field="science"/>
@@ -31,10 +31,10 @@
              <group delimiter=" ">
 -              <date form="text" variable="issued"/>
 +              <date date-parts="year" form="numeric" variable="issued"/>
-               <choose>
-                 <if type="article-journal" variable="DOI"/>
-                 <else-if type="article-journal" variable="PMID"/>
-@@ -536,7 +537,7 @@
+               <text macro="date-of-citation"/>
+             </group>
+             <choose>
+@@ -522,7 +523,7 @@
      <sort>
        <key variable="citation-number"/>
      </sort>
