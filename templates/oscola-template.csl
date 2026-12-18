@@ -411,11 +411,19 @@
                 <text strip-periods="true" variable="publisher"/>
                 <text macro="issued-full"/>
               </else-if>
-              <else>
+              <else-if variable="publisher">
                 <group delimiter=" ">
                   <text strip-periods="true" variable="publisher"/>
                   <text macro="issued-year"/>
                 </group>
+              </else-if>
+              <else>
+                <!-- OSCOLA 3.2.1: "(Ministry of Justice Research Series 1/09, 2009)" -->
+                <group delimiter=" ">
+                  <text variable="collection-title"/>
+                  <text variable="collection-number"/>
+                </group>
+                <text macro="issued-year"/>
               </else>
             </choose>
           </else-if>
