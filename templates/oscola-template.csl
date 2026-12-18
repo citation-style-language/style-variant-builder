@@ -359,6 +359,11 @@
             <text strip-periods="true" variable="container-title"/>
           </else-if>
           <else-if match="any" type="article book chapter entry-encyclopedia interview manuscript motion_picture paper-conference post-weblog report speech thesis webpage">
+            <!-- OSCOLA 3.2.4: "(first published 1651, Penguin 1985)" -->
+            <group delimiter=" ">
+              <text value="first published"/>
+              <date date-parts="year" form="numeric" variable="original-date"/>
+            </group>
             <names variable="director">
               <label form="verb" suffix=" " text-case="capitalize-first"/>
               <name initialize="false"/>
