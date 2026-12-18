@@ -487,6 +487,33 @@
       </if>
     </choose>
   </macro>
+  <macro name="title-container">
+    <choose>
+      <if type="entry-encyclopedia">
+        <choose>
+          <if match="any" variable="container-author editor translator">
+            <group delimiter=" ">
+              <text macro="title"/>
+              <text macro="book-container"/>
+            </group>
+          </if>
+          <else>
+            <!-- OSCOLA 3.2.6: "'Legal Positivism', The Stanford Encyclopedia of Philosophy" -->
+            <group delimiter=", ">
+              <text macro="title"/>
+              <text macro="book-container"/>
+            </group>
+          </else>
+        </choose>
+      </if>
+      <else>
+        <group delimiter=" ">
+          <text macro="title"/>
+          <text macro="book-container"/>
+        </group>
+      </else>
+    </choose>
+  </macro>
   <macro name="broadcast-container">
     <choose>
       <if type="broadcast">
@@ -769,10 +796,7 @@
               <group delimiter=" ">
                 <group delimiter=", ">
                   <text macro="author-note"/>
-                  <group delimiter=" ">
-                    <text macro="title"/>
-                    <text macro="book-container"/>
-                  </group>
+                  <text macro="title-container"/>
                   <text macro="broadcast-container"/>
                   <text macro="volume-book"/>
                   <text macro="looseleaf-note"/>
@@ -821,10 +845,7 @@
             <text macro="unattributed"/>
             <group delimiter=", ">
               <text macro="author-bib"/>
-              <group delimiter=" ">
-                <text macro="title"/>
-                <text macro="book-container"/>
-              </group>
+              <text macro="title-container"/>
               <text macro="broadcast-container"/>
               <text macro="volume-book"/>
               <text macro="looseleaf-note"/>
