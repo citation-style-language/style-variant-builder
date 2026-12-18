@@ -77,6 +77,17 @@
       <text variable="locator"/>
     </group>
   </macro>
+  <macro name="label-pinpoint">
+    <!-- OSCOLA 2.1.6: case paragraphs in square brackets; otherwise labelled, except pages -->
+    <choose>
+      <if locator="paragraph" type="legal_case">
+        <text prefix="[" suffix="]" variable="locator"/>
+      </if>
+      <else>
+        <text macro="label-locator"/>
+      </else>
+    </choose>
+  </macro>
   <macro name="label-locator-all">
     <group delimiter=" ">
       <label form="short" strip-periods="true" variable="locator"/>
@@ -608,7 +619,7 @@
         <if position="ibid-with-locator">
           <group delimiter=" ">
             <text strip-periods="true" term="ibid" text-case="lowercase"/>
-            <text variable="locator"/>
+            <text macro="label-pinpoint"/>
           </group>
         </if>
         <else-if position="ibid">

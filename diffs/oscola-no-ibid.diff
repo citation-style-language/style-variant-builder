@@ -24,14 +24,14 @@
      <updated>2026-12-19T00:00:00+00:00</updated>
      <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
    </info>
-@@ -605,16 +606,7 @@
+@@ -616,16 +617,7 @@
    <citation>
      <layout delimiter="; " suffix=".">
        <choose>
 -        <if position="ibid-with-locator">
 -          <group delimiter=" ">
 -            <text strip-periods="true" term="ibid" text-case="lowercase"/>
--            <text variable="locator"/>
+-            <text macro="label-pinpoint"/>
 -          </group>
 -        </if>
 -        <else-if position="ibid">
@@ -42,7 +42,7 @@
            <choose>
              <if match="any" type="bill hearing legal_case legislation regulation treaty">
                <!--don't use short form and above note for legal citations -->
-@@ -649,7 +641,7 @@
+@@ -660,7 +652,7 @@
                </group>
              </else>
            </choose>
