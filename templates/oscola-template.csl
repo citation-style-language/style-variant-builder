@@ -372,10 +372,22 @@
             </choose>
             <choose>
               <if type="speech">
-                <text variable="event"/>
-                <text variable="event-place"/>
-                <text macro="issued-full"/>
+                <text macro="event-details"/>
               </if>
+              <else-if type="paper-conference">
+                <choose>
+                  <if match="any" variable="container-title publisher">
+                    <group delimiter=" ">
+                      <text strip-periods="true" variable="publisher"/>
+                      <text macro="issued-year"/>
+                    </group>
+                  </if>
+                  <else>
+                    <!-- OSCOLA 3.4.6: unpublished conference paper -->
+                    <text macro="event-details"/>
+                  </else>
+                </choose>
+              </else-if>
               <else-if type="thesis">
                 <text strip-periods="true" variable="genre"/>
                 <group delimiter=" ">
@@ -410,6 +422,28 @@
           <text variable="number"/>
         </if>
       </choose>
+    </group>
+  </macro>
+  <macro name="event-details">
+    <!-- Zotero exports a Presentation's Meeting Name as event-title and its Place as publisher-place -->
+    <group delimiter=", ">
+      <choose>
+        <if variable="event-title">
+          <text variable="event-title"/>
+        </if>
+        <else>
+          <text variable="event"/>
+        </else>
+      </choose>
+      <choose>
+        <if variable="event-place">
+          <text variable="event-place"/>
+        </if>
+        <else>
+          <text variable="publisher-place"/>
+        </else>
+      </choose>
+      <text macro="issued-full"/>
     </group>
   </macro>
   <macro name="looseleaf-note">
