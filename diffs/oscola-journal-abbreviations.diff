@@ -15,10 +15,10 @@
      <link href="https://www.law.ox.ac.uk/oscola" rel="documentation"/>
      <link href="https://zotero.org/groups/2205533/collections/AC7ETLN4" rel="documentation"/>
      <author>
-@@ -19,9 +20,15 @@
-       <name>Andrew Dunning</name>
-       <uri>https://orcid.org/0000-0003-0464-5036</uri>
-     </author>
+@@ -23,9 +24,15 @@
+       <name>Trent Morrison-Francis</name>
+       <uri>https://github.com/tbourne899</uri>
+     </contributor>
 +    <contributor>
 +      <name>Aaron Timoshanko</name>
 +    </contributor>
@@ -29,10 +29,10 @@
      <category field="law"/>
 -    <summary>Oxford University Standard for Citation of Legal Authorities, notes system.</summary>
 +    <summary>Oxford University Standard for Citation of Legal Authorities, notes system, with journal abbreviations.</summary>
-     <updated>2026-04-15T00:00:00+00:00</updated>
+     <updated>2026-12-19T00:00:00+00:00</updated>
      <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
    </info>
-@@ -439,6 +446,16 @@
+@@ -443,6 +450,16 @@
                <if type="legal_case" variable="container-title">
                  <text form="short" strip-periods="true" variable="container-title"/>
                </if>
