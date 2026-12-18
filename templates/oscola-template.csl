@@ -542,7 +542,20 @@
             </if>
           </choose>
           <group delimiter=" ">
-            <text variable="volume"/>
+            <group>
+              <text variable="volume"/>
+              <choose>
+                <!-- OSCOLA 3.3.4: online journals without page numbers, "1(1) EJLT" -->
+                <if type="article-journal">
+                  <choose>
+                    <if variable="page"/>
+                    <else>
+                      <text variable="issue" prefix="(" suffix=")"/>
+                    </else>
+                  </choose>
+                </if>
+              </choose>
+            </group>
             <choose>
               <if type="legal_case" variable="container-title">
                 <text form="short" strip-periods="true" variable="container-title"/>
