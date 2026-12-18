@@ -675,6 +675,18 @@
       </substitute>
     </names>
   </macro>
+  <macro name="unattributed">
+    <!-- OSCOLA 1.7: secondary sources with no author -->
+    <choose>
+      <if match="any" type="bill hearing legal_case legislation regulation treaty"/>
+      <else-if match="any" variable="author editor translator"/>
+      <else-if type="broadcast" variable="publisher"/>
+      <else-if type="interview" variable="interviewer"/>
+      <else>
+        <text value="&#8212;&#8212;"/>
+      </else>
+    </choose>
+  </macro>
   <macro name="sort-type">
     <!-- sort secondary sources first -->
     <choose>
@@ -781,6 +793,8 @@
   <bibliography subsequent-author-substitute="&#8212;&#8212;" subsequent-author-substitute-rule="partial-first">
     <sort>
       <key macro="sort-type"/>
+      <!-- OSCOLA 1.7: unattributed works first -->
+      <key macro="unattributed" sort="descending"/>
       <key macro="author-bib" names-min="1" names-use-first="1"/>
       <key macro="author-count" names-min="2" names-use-first="2"/>
       <key macro="author-bib"/>
@@ -791,6 +805,7 @@
       <group delimiter=" ">
         <group delimiter=", ">
           <group delimiter=" ">
+            <text macro="unattributed"/>
             <group delimiter=", ">
               <text macro="author-bib"/>
               <group delimiter=" ">
