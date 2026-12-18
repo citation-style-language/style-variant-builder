@@ -321,9 +321,13 @@
   </macro>
   <macro name="date-parenthesis">
     <choose>
-      <if match="any" type="bill legislation">
-        <text macro="issued-year"/>
+      <if type="bill" variable="chapter-number">
+        <!-- OSCOLA 2.4.5: the Parliamentary session in brackets (Zotero Session) -->
+        <text prefix="(" suffix=")" variable="chapter-number"/>
       </if>
+      <else-if match="any" type="bill legislation">
+        <text macro="issued-year"/>
+      </else-if>
       <else-if match="none" type="article-journal article-magazine legal_case"/>
       <else-if variable="authority number">
         <text macro="issued-year" prefix="[" suffix="]"/>
@@ -544,7 +548,7 @@
       <else-if type="book" variable="publisher">
         <text macro="label-locator"/>
       </else-if>
-      <else-if match="any" type="article-journal article-magazine book legislation"/>
+      <else-if match="any" type="article-journal article-magazine bill book legislation"/>
       <else>
         <text macro="label-locator"/>
       </else>
@@ -579,9 +583,9 @@
     </choose>
   </macro>
   <macro name="locator-legislation">
-    <!-- OSCOLA 2.4.2: a comma after the year, before the pinpoint -->
+    <!-- OSCOLA 2.4.2, 2.4.5: a comma before the pinpoint of a statute or Bill -->
     <choose>
-      <if type="legislation">
+      <if match="any" type="bill legislation">
         <text macro="label-locator"/>
       </if>
     </choose>
@@ -666,7 +670,11 @@
                     </if>
                   </choose>
                 </group>
-                <text macro="locator-legislation"/>
+                <choose>
+                  <if type="legislation">
+                    <text macro="locator-legislation"/>
+                  </if>
+                </choose>
               </group>
             </if>
             <else>
