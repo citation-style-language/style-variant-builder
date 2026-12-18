@@ -405,6 +405,8 @@
                 <text macro="issued-full"/>
               </else-if>
               <else-if type="interview">
+                <!-- OSCOLA 3.4.10: "(Tartu, Estonia, 4 August 2003)" -->
+                <text variable="publisher-place"/>
                 <text macro="issued-full"/>
               </else-if>
               <else-if type="article">
