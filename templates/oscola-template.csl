@@ -271,7 +271,8 @@
       <if match="any" type="book motion_picture treaty">
         <text font-style="italic" text-case="title" variable="title"/>
       </if>
-      <else-if match="any" type="bill legislation">
+      <else-if match="any" type="bill hearing legislation">
+        <!-- OSCOLA 3.4.2: Hansard in roman, as typed: "HC Deb 3 February 1977, vol 389" -->
         <text variable="title"/>
       </else-if>
       <else-if type="legal_case">
@@ -301,7 +302,7 @@
           </else>
         </choose>
       </else-if>
-      <else-if type="bill">
+      <else-if match="any" type="bill hearing">
         <text form="short" variable="title"/>
       </else-if>
       <else-if type="legal_case">
@@ -548,7 +549,7 @@
       <else-if type="book" variable="publisher">
         <text macro="label-locator"/>
       </else-if>
-      <else-if match="any" type="article-journal article-magazine bill book legislation"/>
+      <else-if match="any" type="article-journal article-magazine bill book hearing legislation"/>
       <else-if type="report" variable="number"/>
       <else>
         <text macro="label-locator"/>
@@ -592,9 +593,9 @@
     </choose>
   </macro>
   <macro name="locator-legislation">
-    <!-- OSCOLA 2.4.2, 2.4.5: a comma before the pinpoint of a statute or Bill -->
+    <!-- OSCOLA 2.4.2, 2.4.5, 3.4.2: a comma before the pinpoint of a statute, Bill or Hansard -->
     <choose>
-      <if match="any" type="bill legislation">
+      <if match="any" type="bill hearing legislation">
         <text macro="label-locator"/>
       </if>
     </choose>
