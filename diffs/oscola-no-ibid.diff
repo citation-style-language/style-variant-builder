@@ -24,7 +24,7 @@
      <updated>2026-12-19T00:00:00+00:00</updated>
      <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
    </info>
-@@ -637,16 +638,7 @@
+@@ -641,16 +642,7 @@
    <citation>
      <layout delimiter="; " suffix=".">
        <choose>
@@ -42,7 +42,7 @@
            <choose>
              <if match="any" type="bill hearing legal_case legislation regulation treaty">
                <!--don't use short form and above note for legal citations -->
-@@ -681,7 +673,7 @@
+@@ -685,7 +677,7 @@
                </group>
              </else>
            </choose>

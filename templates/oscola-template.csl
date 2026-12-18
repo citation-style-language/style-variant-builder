@@ -482,9 +482,13 @@
   </macro>
   <macro name="page-first">
     <choose>
-      <if match="none" type="chapter report paper-conference">
-        <text variable="page-first"/>
+      <if type="legal_case">
+        <!-- a report's first page is entered whole: page-first would cut ECR I-7879 to I -->
+        <text variable="page"/>
       </if>
+      <else-if match="none" type="chapter report paper-conference">
+        <text variable="page-first"/>
+      </else-if>
     </choose>
   </macro>
   <macro name="court">
