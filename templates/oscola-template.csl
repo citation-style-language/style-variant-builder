@@ -647,7 +647,7 @@
                   <choose>
                     <if match="none" type="legislation">
                       <text macro="label-first-reference-note-number" prefix="(" suffix=")"/>
-                      <text macro="label-locator"/>
+                      <text macro="label-pinpoint"/>
                     </if>
                   </choose>
                 </group>
