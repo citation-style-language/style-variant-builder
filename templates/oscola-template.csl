@@ -578,6 +578,13 @@
         <!-- a report's first page is entered whole: page-first would cut ECR I-7879 to I -->
         <text variable="page"/>
       </if>
+      <else-if type="article-newspaper" variable="page">
+        <!-- OSCOLA 3.4.9: section name before the page, "Business 3" -->
+        <group delimiter=" ">
+          <text variable="section"/>
+          <text variable="page-first"/>
+        </group>
+      </else-if>
       <else-if match="none" type="chapter report paper-conference">
         <text variable="page-first"/>
       </else-if>
