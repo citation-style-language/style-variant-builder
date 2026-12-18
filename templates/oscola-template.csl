@@ -549,6 +549,7 @@
         <text macro="label-locator"/>
       </else-if>
       <else-if match="any" type="article-journal article-magazine bill book legislation"/>
+      <else-if type="report" variable="number"/>
       <else>
         <text macro="label-locator"/>
       </else>
@@ -572,6 +573,14 @@
       <else-if match="any" type="article-journal article-magazine">
         <text macro="label-locator"/>
       </else-if>
+    </choose>
+  </macro>
+  <macro name="locator-report">
+    <!-- OSCOLA 3.3.5: a comma between a report number and the pinpoint, "Research Paper 1/2007, 8" -->
+    <choose>
+      <if type="report" variable="number">
+        <text macro="label-locator"/>
+      </if>
     </choose>
   </macro>
   <macro name="legislation-number">
@@ -718,6 +727,7 @@
               <text macro="treaty-catchall"/>
               <text macro="legislation-number"/>
               <text macro="locator-legislation"/>
+              <text macro="locator-report"/>
             </group>
             <group delimiter=", ">
               <group delimiter=" ">
