@@ -511,13 +511,18 @@
   </macro>
   <macro name="locator-space">
     <choose>
-      <if locator="paragraph" type="legal_case">
-        <text prefix="[" suffix="]" variable="locator"/>
+      <if type="legal_case">
+        <!-- OSCOLA 2.1.6: a page pinpoint follows the court in brackets without a comma -->
+        <choose>
+          <if locator="paragraph">
+            <text prefix="[" suffix="]" variable="locator"/>
+          </if>
+          <else-if variable="number"/>
+          <else-if variable="authority">
+            <text variable="locator"/>
+          </else-if>
+        </choose>
       </if>
-      <else-if type="legal_case" variable="container-title number page volume"/>
-      <else-if type="legal_case" variable="authority">
-        <text variable="locator"/>
-      </else-if>
       <else-if type="book" variable="issued">
         <text macro="label-locator"/>
       </else-if>
@@ -532,14 +537,19 @@
   </macro>
   <macro name="locator-comma">
     <choose>
-      <if locator="paragraph" type="legal_case"/>
-      <else-if type="legal_case" variable="container-title number page volume">
-        <text variable="locator"/>
-      </else-if>
-      <else-if type="legal_case" variable="authority"/>
-      <else-if type="legal_case">
-        <text variable="locator"/>
-      </else-if>
+      <if type="legal_case">
+        <!-- OSCOLA 2.1.6: without a court in brackets, a comma before a page pinpoint -->
+        <choose>
+          <if locator="paragraph"/>
+          <else-if variable="number">
+            <text variable="locator"/>
+          </else-if>
+          <else-if variable="authority"/>
+          <else>
+            <text variable="locator"/>
+          </else>
+        </choose>
+      </if>
       <else-if match="any" type="article-journal article-magazine">
         <text macro="label-locator"/>
       </else-if>
