@@ -124,7 +124,7 @@
       </if>
       <else-if type="personal_communication">
         <group delimiter=" ">
-          <text variable="genre"/>
+          <text text-case="capitalize-first" variable="genre"/>
           <text term="from"/>
           <names variable="author">
             <name initialize="false"/>
@@ -171,7 +171,7 @@
       <else-if type="personal_communication">
         <group delimiter=" ">
           <group delimiter=" ">
-            <text variable="genre"/>
+            <text text-case="capitalize-first" variable="genre"/>
             <text term="from"/>
             <names variable="author">
               <name form="short"/>
