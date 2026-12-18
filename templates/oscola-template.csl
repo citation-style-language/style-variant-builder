@@ -491,7 +491,18 @@
     <choose>
       <if variable="number"/>
       <else-if type="legal_case">
-        <text prefix="(" strip-periods="true" suffix=")" variable="authority"/>
+        <choose>
+          <if match="any" variable="container-title page volume">
+            <text prefix="(" strip-periods="true" suffix=")" variable="authority"/>
+          </if>
+          <else>
+            <!-- OSCOLA 2.1.4: unreported case without a neutral citation -->
+            <group delimiter=", " prefix="(" suffix=")">
+              <text strip-periods="true" variable="authority"/>
+              <text macro="issued-full"/>
+            </group>
+          </else>
+        </choose>
       </else-if>
     </choose>
   </macro>
