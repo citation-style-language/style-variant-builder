@@ -276,7 +276,21 @@
       <if match="any" type="book motion_picture treaty">
         <text font-style="italic" form="short" text-case="title" variable="title"/>
       </if>
-      <else-if match="any" type="bill legislation">
+      <else-if type="legislation">
+        <choose>
+          <if variable="title-short">
+            <text form="short" variable="title"/>
+          </if>
+          <else>
+            <!-- OSCOLA 2.4.1: a repeated statute keeps its year -->
+            <group delimiter=" ">
+              <text variable="title"/>
+              <text macro="issued-year"/>
+            </group>
+          </else>
+        </choose>
+      </else-if>
+      <else-if type="bill">
         <text form="short" variable="title"/>
       </else-if>
       <else-if type="legal_case">
