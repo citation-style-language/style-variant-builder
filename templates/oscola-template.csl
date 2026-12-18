@@ -484,7 +484,7 @@
       <if match="any" type="chapter entry-encyclopedia paper-conference">
         <group delimiter=", ">
           <text macro="editor-chapter"/>
-          <text font-style="italic" variable="container-title"/>
+          <text font-style="italic" text-case="title" variable="container-title"/>
         </group>
       </if>
     </choose>
