@@ -778,7 +778,7 @@
       </choose>
     </layout>
   </citation>
-  <bibliography subsequent-author-substitute="&#8212;&#8212;">
+  <bibliography subsequent-author-substitute="&#8212;&#8212;" subsequent-author-substitute-rule="partial-first">
     <sort>
       <key macro="sort-type"/>
       <key macro="author-bib" names-min="1" names-use-first="1"/>
