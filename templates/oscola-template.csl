@@ -19,10 +19,14 @@
       <name>Andrew Dunning</name>
       <uri>https://orcid.org/0000-0003-0464-5036</uri>
     </author>
+    <contributor>
+      <name>Trent Morrison-Francis</name>
+      <uri>https://github.com/tbourne899</uri>
+    </contributor>
     <category citation-format="note"/>
     <category field="law"/>
     <summary>Oxford University Standard for Citation of Legal Authorities, notes system.</summary>
-    <updated>2026-04-15T00:00:00+00:00</updated>
+    <updated>2026-12-19T00:00:00+00:00</updated>
     <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
   </info>
   <locale>
@@ -511,9 +515,17 @@
       <else-if type="legal_case">
         <text variable="locator"/>
       </else-if>
-      <else-if match="any" type="article-journal article-magazine legislation">
+      <else-if match="any" type="article-journal article-magazine">
         <text macro="label-locator"/>
       </else-if>
+    </choose>
+  </macro>
+  <macro name="locator-legislation">
+    <!-- OSCOLA 2.4.2: a comma after the year, before the pinpoint -->
+    <choose>
+      <if type="legislation">
+        <text macro="label-locator"/>
+      </if>
     </choose>
   </macro>
   <!--Others -->
@@ -584,16 +596,19 @@
           <choose>
             <if match="any" type="bill hearing legal_case legislation regulation treaty">
               <!--don't use short form and above note for legal citations -->
-              <group delimiter=" ">
-                <text macro="author-note"/>
-                <text macro="title-short"/>
-                <text macro="looseleaf-note"/>
-                <choose>
-                  <if match="none" type="legislation">
-                    <text macro="label-first-reference-note-number" prefix="(" suffix=")"/>
-                  </if>
-                </choose>
-                <text macro="label-locator"/>
+              <group delimiter=", ">
+                <group delimiter=" ">
+                  <text macro="author-note"/>
+                  <text macro="title-short"/>
+                  <text macro="looseleaf-note"/>
+                  <choose>
+                    <if match="none" type="legislation">
+                      <text macro="label-first-reference-note-number" prefix="(" suffix=")"/>
+                      <text macro="label-locator"/>
+                    </if>
+                  </choose>
+                </group>
+                <text macro="locator-legislation"/>
               </group>
             </if>
             <else>
@@ -635,6 +650,7 @@
                 </group>
               </group>
               <text macro="treaty-catchall"/>
+              <text macro="locator-legislation"/>
             </group>
             <group delimiter=", ">
               <group delimiter=" ">
