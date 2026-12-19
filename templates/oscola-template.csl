@@ -686,14 +686,26 @@
         </choose>
       </if>
       <else-if match="any" type="article-journal article-magazine">
-        <text macro="label-locator"/>
+        <choose>
+          <if variable="page">
+            <text macro="label-locator"/>
+          </if>
+        </choose>
       </else-if>
     </choose>
   </macro>
   <macro name="locator-volume">
     <!-- OSCOLA 3.2.1: a comma between a volume and the pinpoint, "vol 57, para 53" -->
+    <!-- OSCOLA 3.3.4: and for an online article with no page, "1(1) EJLT, para 5" -->
     <choose>
       <if type="report" variable="number"/>
+      <else-if match="any" type="article-journal article-magazine">
+        <choose>
+          <if match="none" variable="page">
+            <text macro="label-locator"/>
+          </if>
+        </choose>
+      </else-if>
       <else-if match="all" type="book" variable="volume issued">
         <text macro="label-locator"/>
       </else-if>
