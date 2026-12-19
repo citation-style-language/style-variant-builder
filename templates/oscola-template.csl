@@ -473,10 +473,21 @@
     </choose>
   </macro>
   <macro name="volume-book">
+    <!-- OSCOLA 3.2.1: the volume follows the publication details -->
     <choose>
-      <if match="any" type="book chapter report">
+      <if match="none" variable="issued publisher"/>
+      <else-if match="any" type="book chapter report">
         <text macro="label-volume"/>
-      </if>
+      </else-if>
+    </choose>
+  </macro>
+  <macro name="volume-looseleaf">
+    <!-- OSCOLA 3.2.7: a looseleaf has no publication details, so the volume follows the title -->
+    <choose>
+      <if match="any" variable="issued publisher"/>
+      <else-if match="any" type="book chapter report">
+        <text macro="label-volume"/>
+      </else-if>
     </choose>
   </macro>
   <macro name="book-container">
@@ -639,6 +650,14 @@
           </else-if>
         </choose>
       </if>
+      <!-- OSCOLA 3.2.1: a comma after a volume that follows the publication details, "vol 57, para 53" -->
+      <else-if type="report" variable="number"/>
+      <else-if match="all" type="book" variable="volume issued"/>
+      <else-if match="all" type="book" variable="volume publisher"/>
+      <else-if match="all" type="chapter" variable="volume issued"/>
+      <else-if match="all" type="chapter" variable="volume publisher"/>
+      <else-if match="all" type="report" variable="volume issued"/>
+      <else-if match="all" type="report" variable="volume publisher"/>
       <else-if type="book" variable="issued">
         <text macro="label-locator"/>
       </else-if>
@@ -646,7 +665,6 @@
         <text macro="label-locator"/>
       </else-if>
       <else-if match="any" type="article-journal article-magazine bill book hearing legislation"/>
-      <else-if type="report" variable="number"/>
       <else>
         <text macro="label-locator"/>
       </else>
@@ -668,6 +686,30 @@
         </choose>
       </if>
       <else-if match="any" type="article-journal article-magazine">
+        <text macro="label-locator"/>
+      </else-if>
+    </choose>
+  </macro>
+  <macro name="locator-volume">
+    <!-- OSCOLA 3.2.1: a comma between a volume and the pinpoint, "vol 57, para 53" -->
+    <choose>
+      <if type="report" variable="number"/>
+      <else-if match="all" type="book" variable="volume issued">
+        <text macro="label-locator"/>
+      </else-if>
+      <else-if match="all" type="book" variable="volume publisher">
+        <text macro="label-locator"/>
+      </else-if>
+      <else-if match="all" type="chapter" variable="volume issued">
+        <text macro="label-locator"/>
+      </else-if>
+      <else-if match="all" type="chapter" variable="volume publisher">
+        <text macro="label-locator"/>
+      </else-if>
+      <else-if match="all" type="report" variable="volume issued">
+        <text macro="label-locator"/>
+      </else-if>
+      <else-if match="all" type="report" variable="volume publisher">
         <text macro="label-locator"/>
       </else-if>
     </choose>
@@ -820,7 +862,7 @@
                   <text macro="author-note"/>
                   <text macro="title-container"/>
                   <text macro="broadcast-container"/>
-                  <text macro="volume-book"/>
+                  <text macro="volume-looseleaf"/>
                   <text macro="looseleaf-note"/>
                 </group>
                 <group delimiter=" ">
@@ -829,11 +871,13 @@
                   <text macro="article-case-info"/>
                   <text macro="publisher"/>
                 </group>
+                <text macro="volume-book"/>
               </group>
               <text macro="treaty-catchall"/>
               <text macro="legislation-number"/>
               <text macro="locator-legislation"/>
               <text macro="locator-report"/>
+              <text macro="locator-volume"/>
             </group>
             <group delimiter=", ">
               <group delimiter=" ">
@@ -869,7 +913,7 @@
               <text macro="author-bib"/>
               <text macro="title-container"/>
               <text macro="broadcast-container"/>
-              <text macro="volume-book"/>
+              <text macro="volume-looseleaf"/>
               <text macro="looseleaf-note"/>
             </group>
             <group delimiter=" ">
@@ -878,6 +922,7 @@
               <text macro="article-case-info"/>
               <text macro="publisher"/>
             </group>
+            <text macro="volume-book"/>
           </group>
           <text macro="treaty-catchall"/>
           <text macro="legislation-number"/>
